@@ -118,7 +118,7 @@ export function Roles() {
           </div>
         </header>
         {mensaje && <div className="px-5 pt-4"><Aviso tipo={mensaje.tipo}>{mensaje.texto}</Aviso></div>}
-        <div className="overflow-x-auto">
+        <div className="relative overflow-x-auto">
           <table className="w-full min-w-[760px] text-sm">
             <thead>
               <tr className="border-b border-slate-200 dark:border-slate-800">

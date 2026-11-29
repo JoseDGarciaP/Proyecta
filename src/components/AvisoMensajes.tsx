@@ -56,14 +56,14 @@ export function AvisoMensajes({ chats, total }: Pick<NoLeidos, 'chats' | 'total'
       </button>
 
       {abierto && (
-        <div className="card absolute right-0 z-30 mt-2 w-80 overflow-hidden">
+        <div className="card fixed inset-x-3 top-16 z-30 overflow-hidden shadow-lg sm:absolute sm:inset-x-auto sm:top-auto sm:right-0 sm:mt-2 sm:w-80">
           <p className="border-b border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-900 dark:border-slate-800 dark:text-white">
             Mensajes
           </p>
           {chats.length === 0 ? (
             <p className="px-4 py-6 text-center text-sm text-slate-500 dark:text-slate-400">No tienes mensajes nuevos.</p>
           ) : (
-            <ul className="max-h-96 divide-y divide-slate-200 overflow-y-auto dark:divide-slate-800">
+            <ul className="max-h-[min(24rem,calc(100dvh-10rem))] divide-y divide-slate-200 overflow-y-auto dark:divide-slate-800">
               {chats.map((c) => (
                 <li key={c.solicitud_id ?? c.proyecto_id}>
                   <Link to={enlaceDeChat(c)} className="block px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/60">

@@ -97,6 +97,11 @@ export function Layout() {
           ))}
         </nav>
 
+        <div className="mt-4 flex items-center justify-between px-5 sm:hidden">
+          <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Apariencia</span>
+          <SelectorTema valor={preferencia} onCambio={setPreferencia} />
+        </div>
+
         {/* Solo en modo demostración (sin API): en producción la gente no necesita ver detalles técnicos. */}
         {!apiHabilitada && (
           <div className="mt-4 px-5">
@@ -113,7 +118,7 @@ export function Layout() {
       )}
 
       <div className="flex min-w-0 flex-col">
-        <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-slate-200 bg-white/85 px-4 backdrop-blur lg:px-8 dark:border-slate-800 dark:bg-slate-950/80">
+        <header className="sticky top-0 z-20 flex h-16 items-center gap-2 border-b border-slate-200 bg-white/85 px-4 backdrop-blur lg:px-8 dark:border-slate-800 dark:bg-slate-950/80">
           <button className="lg:hidden" onClick={() => setAbierto(true)} aria-label="Abrir menú">
             <Menu size={20} />
           </button>
@@ -129,8 +134,10 @@ export function Layout() {
             />
           </form>
 
-          <div className="ml-auto flex items-center gap-2">
-            <SelectorTema valor={preferencia} onCambio={setPreferencia} />
+          <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+            <div className="hidden sm:block">
+              <SelectorTema valor={preferencia} onCambio={setPreferencia} />
+            </div>
             {apiHabilitada &&
               (usuario ? (
                 <>

@@ -90,7 +90,7 @@ export function Logros() {
               <h2 className="flex items-center gap-2 font-semibold text-slate-900 dark:text-white">
                 <Trophy size={16} className="text-amber-500" aria-hidden /> Ranking
               </h2>
-              <div role="tablist" aria-label="Periodo del ranking" className="inline-flex rounded-lg bg-slate-100 p-0.5 dark:bg-slate-800">
+              <div role="tablist" aria-label="Periodo del ranking" className="inline-flex max-w-full overflow-x-auto [&>*]:shrink-0 [&>*]:whitespace-nowrap rounded-lg bg-slate-100 p-0.5 dark:bg-slate-800">
                 {VISTAS.map(([v, texto]) => (
                   <button key={v} role="tab" aria-selected={vista === v} onClick={() => setVista(v)}
                     className={`rounded-md px-2.5 py-1 text-xs font-medium ${vista === v

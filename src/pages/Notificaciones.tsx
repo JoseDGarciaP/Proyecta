@@ -60,7 +60,7 @@ export function Notificaciones() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <div className="inline-flex rounded-md border border-slate-200 p-0.5 text-sm dark:border-slate-700" role="group" aria-label="Filtro">
+          <div className="inline-flex max-w-full overflow-x-auto [&>*]:shrink-0 [&>*]:whitespace-nowrap rounded-md border border-slate-200 p-0.5 text-sm dark:border-slate-700" role="group" aria-label="Filtro">
             {([['Todas', 'todas'], ['Sin leer', 'sin_leer'], ['Archivadas', 'archivadas']] as const).map(([etiqueta, valor]) => (
               <button key={valor} onClick={() => setVista(valor)} aria-pressed={vista === valor}
                 className={`rounded px-3 py-1 ${vista === valor ? 'bg-brand-600 text-white dark:bg-brand-300 dark:text-brand-950' : 'text-slate-600 dark:text-slate-300'}`}>

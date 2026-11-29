@@ -53,12 +53,12 @@ export function BotonGuardar({ ocupado, children = 'Guardar' }: { ocupado: boole
 export function Tarjeta({ titulo, descripcion, extra, children }: { titulo: string; descripcion?: ReactNode; extra?: ReactNode; children: ReactNode }) {
   return (
     <section className="card">
-      <header className="flex items-start justify-between gap-3 border-b border-slate-200 px-5 py-4 dark:border-slate-800">
-        <div className="min-w-0 flex-1">
+      <header className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 px-5 py-4 dark:border-slate-800">
+        <div className="min-w-48 flex-1">
           <h2 className="font-semibold text-slate-900 dark:text-white">{titulo}</h2>
           {descripcion && <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{descripcion}</p>}
         </div>
-        {extra && <div className="shrink-0">{extra}</div>}
+        {extra && <div className="max-w-full shrink-0">{extra}</div>}
       </header>
       <div className="p-5">{children}</div>
     </section>

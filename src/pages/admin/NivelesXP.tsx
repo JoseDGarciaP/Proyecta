@@ -77,7 +77,7 @@ export function NivelesXP() {
         }>
         <Aviso>{niveles.error}</Aviso>
         {!niveles.datos ? <Skeleton className="h-48" /> : (
-          <div className="-mx-5 overflow-x-auto">
+          <div className="relative -mx-5 overflow-x-auto">
             <table className="w-full min-w-[40rem] text-sm">
               <thead className="text-left text-xs text-slate-500">
                 <tr className="border-b border-slate-200 dark:border-slate-800">
@@ -169,7 +169,7 @@ function FilaAccion({ a, alGuardar }: { a: AccionXP; alGuardar: (a: AccionXP) =>
         <p className="text-sm font-medium text-slate-800 dark:text-slate-200">{a.nombre}</p>
         <p className="text-xs text-slate-500 dark:text-slate-400">{a.descripcion}</p>
       </div>
-      <form className="flex items-center gap-2" onSubmit={(e) => { e.preventDefault(); guardar() }}>
+      <form className="flex flex-wrap items-center gap-2" onSubmit={(e) => { e.preventDefault(); guardar() }}>
         <label className="flex items-center gap-1.5 text-xs text-slate-500">
           <input type="number" min={0} max={100000} className="input w-20 py-1 text-right tabular-nums" value={puntos}
             onChange={(e) => setPuntos(e.target.value)} aria-label={`Puntos de ${a.nombre}`} /> XP
