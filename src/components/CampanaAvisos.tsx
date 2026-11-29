@@ -58,7 +58,7 @@ export function CampanaAvisos({ total }: { total: number }) {
       </button>
 
       {abierto && (
-        <div className="card absolute right-0 z-30 mt-2 w-[min(22rem,calc(100vw-2rem))] overflow-hidden shadow-lg">
+        <div className="card fixed inset-x-3 top-16 z-30 overflow-hidden shadow-lg sm:absolute sm:inset-x-auto sm:top-auto sm:right-0 sm:mt-2 sm:w-[22rem]">
           <div className="flex items-center justify-between border-b border-slate-200 px-4 py-2.5 dark:border-slate-800">
             <p className="text-sm font-semibold text-slate-900 dark:text-white">Notificaciones</p>
             {total > 0 && (
@@ -72,7 +72,7 @@ export function CampanaAvisos({ total }: { total: number }) {
           ) : avisos.length === 0 ? (
             <p className="px-4 py-6 text-center text-sm text-slate-500 dark:text-slate-400">No tienes notificaciones.</p>
           ) : (
-            <ul className="max-h-96 divide-y divide-slate-200 overflow-y-auto dark:divide-slate-800">
+            <ul className="max-h-[min(24rem,calc(100dvh-10rem))] divide-y divide-slate-200 overflow-y-auto dark:divide-slate-800">
               {avisos.map((a) => (
                 <li key={a.id}>
                   <button onClick={() => abrir(a)} className={`flex w-full gap-3 px-4 py-3 text-left hover:bg-slate-50 dark:hover:bg-slate-800/60 ${a.leida ? '' : 'bg-brand-50/60 dark:bg-brand-500/5'}`}>

@@ -70,22 +70,22 @@ export function Perfil() {
 
   return (
     <div className="space-y-6">
-      <header className="card flex flex-wrap items-center gap-5 p-6">
-        <span className="grid h-14 w-14 place-items-center rounded-full bg-brand-600 text-lg font-semibold text-white dark:bg-brand-300 dark:text-brand-950">
+      <header className="card flex flex-wrap items-center gap-4 p-4 sm:gap-5 sm:p-6">
+        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full sm:h-14 sm:w-14 bg-brand-600 text-lg font-semibold text-white dark:bg-brand-300 dark:text-brand-950">
           {iniciales}
         </span>
         <div className="min-w-0 flex-1">
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">{usuario.nombre}</h1>
+          <h1 className="text-xl font-semibold tracking-tight break-words text-slate-900 sm:text-2xl dark:text-white">{usuario.nombre}</h1>
           <p className="flex flex-wrap items-center gap-x-1 text-sm text-slate-500 dark:text-slate-400">
             {usuario.rol_nombre}
-            {usuario.programa && ` · ${usuario.programa}`} · <span className="normal-case">{usuario.email}</span>
+            {usuario.programa && ` · ${usuario.programa}`} · <span className="min-w-0 normal-case break-all">{usuario.email}</span>
           </p>
           <p className="mt-1 flex flex-wrap items-center gap-2">
             <a href="#nivel" aria-label="Ver mi nivel"><NivelDe usuarioId={usuario.id} /></a>
             <a href="#logros"><InsigniasDe usuarioId={usuario.id} max={10} /></a>
           </p>
         </div>
-        <dl className="grid grid-cols-2 gap-x-8 gap-y-2 text-sm sm:grid-cols-4">
+        <dl className="grid w-full grid-cols-2 gap-x-6 gap-y-3 border-t border-slate-200 pt-4 text-sm sm:grid-cols-4 lg:w-auto lg:border-0 lg:pt-0 dark:border-slate-800">
           <Dato titulo="Proyectos" valor={resumen.proyectos} />
           <Dato titulo="Colaboraciones" valor={resumen.colaboraciones} />
           <Dato titulo="Alianzas activas" valor={resumen.alianzas_activas} />

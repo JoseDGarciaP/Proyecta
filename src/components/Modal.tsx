@@ -25,17 +25,17 @@ export function Modal({
   }, [])
 
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-slate-900/50 p-4 backdrop-blur-sm" onMouseDown={alCerrar}>
+    <div className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-slate-900/50 p-3 backdrop-blur-sm sm:p-4" onMouseDown={alCerrar}>
       <div
         ref={caja}
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-titulo"
-        className={`card my-8 w-full ${ancho} shadow-xl`}
+        className={`card my-4 w-full min-w-0 ${ancho} shadow-xl sm:my-8`}
         onMouseDown={(e) => e.stopPropagation()}
       >
-        <header className="flex items-start justify-between gap-4 border-b border-slate-200 px-6 py-4 dark:border-slate-800">
-          <div>
+        <header className="flex items-start justify-between gap-4 border-b border-slate-200 px-4 py-4 sm:px-6 dark:border-slate-800">
+          <div className="min-w-0">
             <h2 id="modal-titulo" className="font-semibold text-slate-900 dark:text-white">{titulo}</h2>
             {descripcion && <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">{descripcion}</p>}
           </div>
@@ -43,7 +43,7 @@ export function Modal({
             <X size={18} aria-hidden />
           </button>
         </header>
-        <div className="px-6 py-5">{children}</div>
+        <div className="px-4 py-5 sm:px-6">{children}</div>
       </div>
     </div>
   )

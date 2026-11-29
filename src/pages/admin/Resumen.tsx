@@ -200,7 +200,7 @@ function DetallePeriodo() {
           </div>
           <Tarjeta titulo="Evolución mensual" descripcion="Proyectos, alianzas y postulaciones creadas cada mes.">
             {d.por_mes.length === 0 ? <p className="text-sm text-slate-500">Sin datos en el periodo.</p> : (
-              <div className="overflow-x-auto">
+              <div className="relative overflow-x-auto">
                 <table className="w-full min-w-[520px] text-sm">
                   <thead className="text-left text-xs text-slate-500">
                     <tr><th className="py-2">Mes</th><th>Proyectos</th><th>Alianzas</th><th>Aceptadas</th><th>Postulaciones</th><th>Seleccionadas</th></tr>

@@ -11,9 +11,9 @@ export function LayoutPublico() {
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4">
           <Link to="/bienvenida" className="flex items-center gap-2">
             <span className="marca h-8 w-8 text-base">P</span>
-            <span className="text-lg font-bold text-slate-900 [font-stretch:82%] dark:text-white">Proyecta</span>
+            <span className="hidden text-lg font-bold text-slate-900 [font-stretch:82%] min-[400px]:inline dark:text-white">Proyecta</span>
           </Link>
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
             <SelectorTema valor={preferencia} onCambio={setPreferencia} />
             <NavLink to="/ingresar" className="btn-ghost">Ingresar</NavLink>
             <NavLink to="/registro" className="btn-primary">Crear cuenta</NavLink>

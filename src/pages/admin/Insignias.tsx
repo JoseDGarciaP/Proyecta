@@ -69,7 +69,7 @@ export function Insignias() {
         <button className="btn-ghost" onClick={revisar} title="Entrega las automáticas a quienes ya cumplen sus requisitos">
           <RefreshCw size={15} aria-hidden /> Revisar logros ahora
         </button>
-        <div className="ml-auto inline-flex rounded-md border border-slate-200 p-0.5 text-sm dark:border-slate-700" role="group" aria-label="Filtrar por tipo">
+        <div className="ml-auto inline-flex max-w-full overflow-x-auto [&>*]:shrink-0 [&>*]:whitespace-nowrap rounded-md border border-slate-200 p-0.5 text-sm dark:border-slate-700" role="group" aria-label="Filtrar por tipo">
           {(['todas', 'logro', 'condecoracion', 'reconocimiento'] as const).map((t) => (
             <button key={t} onClick={() => setFiltro(t)} aria-pressed={filtro === t}
               className={`rounded px-2.5 py-1 ${filtro === t ? 'bg-brand-600 text-white dark:bg-brand-300 dark:text-brand-950' : 'text-slate-600 dark:text-slate-300'}`}>
@@ -235,7 +235,7 @@ function FormInsignia({ i, opciones, alCerrar, alGuardar }: { i: Insignia | null
 
         <fieldset className="space-y-3">
           <legend className="label">¿Cómo se obtiene?</legend>
-          <div className="inline-flex rounded-md border border-slate-200 p-0.5 text-sm dark:border-slate-700">
+          <div className="inline-flex max-w-full overflow-x-auto [&>*]:shrink-0 [&>*]:whitespace-nowrap rounded-md border border-slate-200 p-0.5 text-sm dark:border-slate-700">
             {[['manual', 'La otorga la administración'], ['auto', 'Automática por requisitos']].map(([v, l]) => {
               const activo = (v === 'auto') === automatica
               return (

@@ -179,7 +179,7 @@ export function Proyectos() {
           {visibles.map((p) => <ProyectoCard key={p.id} proyecto={p} />)}
         </div>
       ) : (
-        <div className="card overflow-x-auto">
+        <div className="card relative overflow-x-auto">
           <table className="w-full min-w-3xl text-left text-sm">
             <thead className="border-b border-slate-200 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
               <tr>

@@ -22,7 +22,7 @@ export function EvidenciasAdmin() {
       titulo="Certificados y evidencias"
       descripcion="Lo que las personas suben desde su perfil o desde un proyecto. Al aprobar, decides cuánta experiencia otorgar (el valor sugerido se cambia en «Niveles y XP»)."
       extra={
-        <div role="tablist" className="inline-flex rounded-lg bg-slate-100 p-0.5 dark:bg-slate-800">
+        <div role="tablist" className="inline-flex max-w-full overflow-x-auto [&>*]:shrink-0 [&>*]:whitespace-nowrap rounded-lg bg-slate-100 p-0.5 dark:bg-slate-800">
           {FILTROS.map(([v, texto]) => (
             <button key={texto} role="tab" aria-selected={estado === v} onClick={() => setEstado(v)}
               className={`rounded-md px-2.5 py-1 text-xs font-medium ${estado === v

@@ -31,10 +31,10 @@ export function Moderacion() {
   const visibles = SECCIONES.filter(([id]) => id === 'proyectos' || puede(permiso(id)))
   return (
     <div className="space-y-4">
-      <div className="inline-flex rounded-md border border-slate-200 p-0.5 text-sm dark:border-slate-700" role="group" aria-label="Contenido">
+      <div className="inline-flex max-w-full overflow-x-auto [&>*]:shrink-0 [&>*]:whitespace-nowrap rounded-md border border-slate-200 p-0.5 text-sm dark:border-slate-700" role="group" aria-label="Contenido">
         {visibles.map(([id, label]) => (
           <button key={id} onClick={() => setSeccion(id)} aria-pressed={seccion === id}
-            className={`rounded px-3 py-1.5 ${seccion === id ? 'bg-brand-600 text-white dark:bg-brand-300 dark:text-brand-950' : 'text-slate-600 dark:text-slate-300'}`}>
+            className={`shrink-0 rounded px-3 py-1.5 whitespace-nowrap ${seccion === id ? 'bg-brand-600 text-white dark:bg-brand-300 dark:text-brand-950' : 'text-slate-600 dark:text-slate-300'}`}>
             {label}
           </button>
         ))}
@@ -61,7 +61,7 @@ function Proyectos() {
       </form>
       <Aviso>{error}</Aviso>
       {!datos ? <Skeleton className="h-80" /> : (
-        <div className="card overflow-x-auto">
+        <div className="card relative overflow-x-auto">
           <table className="w-full min-w-[720px] text-sm">
             <thead className="border-b border-slate-200 text-left text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
               <tr><th className="px-4 py-3 font-medium">Proyecto</th><th className="px-4 py-3 font-medium">Responsable</th><th className="px-4 py-3 font-medium">Equipo</th><th className="px-4 py-3 font-medium">Estado</th><th /></tr>
@@ -349,7 +349,7 @@ function Postulaciones() {
             <Download size={13} aria-hidden /> Exportar a Excel
           </button>
         </div>
-        <div role="tablist" className="inline-flex rounded-lg bg-slate-100 p-0.5 dark:bg-slate-800">
+        <div role="tablist" className="inline-flex max-w-full overflow-x-auto [&>*]:shrink-0 [&>*]:whitespace-nowrap rounded-lg bg-slate-100 p-0.5 dark:bg-slate-800">
           {FILTROS_POSTULACION.map(([v, texto]) => (
             <button key={texto} role="tab" aria-selected={estado === v} onClick={() => setEstado(v)}
               className={`rounded-md px-2.5 py-1 text-xs font-medium ${estado === v ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-950 dark:text-white' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'}`}>
